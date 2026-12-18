@@ -273,7 +273,7 @@ const Contact = () => {
                             <button
                                 type="submit"
                                 disabled={isSending}
-                                className="w-full flex items-center justify-center gap-3 bg-orange-500 hover:bg-orange-600 disabled:bg-orange-500/50 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-lg transition"
+                                className=" cursor-pointer w-full flex items-center justify-center gap-3 bg-orange-500 hover:bg-orange-600 disabled:bg-orange-500/50 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-lg transition"
                             >
                                 {isSending ? 'Sending...' : 'Send Message'}
 

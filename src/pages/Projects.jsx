@@ -16,7 +16,7 @@ const projects = [
         type: 'Full Stack',
         description:
             'A full-stack application for creating, managing and organizing reusable code snippets.',
-        technologies: ['React', 'JavaScript', 'CSS', 'Python', 'Django', 'DRF'],
+        technologies: ['React', 'JavaScript', 'CSS', 'Python', 'Django', 'DRF', 'PostgreSQL'],
         icon: Layers,
         github: '',
     },
@@ -26,7 +26,7 @@ const projects = [
         type: 'Full Stack',
         description:
             'A travel-related web application designed to help users explore and manage travel information.',
-        technologies: ['React', 'Tailwind CSS', 'Python', 'Django', 'DRF'],
+        technologies: ['React', 'JavaScript', 'Tailwind CSS', 'Python', 'Django', 'DRF', 'PostgreSQL'],
         icon: Layers,
         github: '',
     },
@@ -36,7 +36,7 @@ const projects = [
         type: 'Full Stack',
         description:
             'A web application implementing user authentication and session management functionality.',
-        technologies: ['React', 'JavaScript', 'Python', 'Django', 'DRF'],
+        technologies: ['React', 'JavaScript', 'Tailwind CSS', 'Python', 'Django', 'DRF', 'PostgreSQL'],
         icon: Layers,
         github: '',
     },
@@ -56,7 +56,7 @@ const projects = [
         type: 'Backend',
         description:
             'A backend application for managing business inventory data and operations.',
-        technologies: ['Python', 'Django', 'Django REST Framework', 'PostgreSQL'],
+        technologies: ['Python', 'Django', 'Django REST Framework', 'PostgreSQL', 'HTML', 'CSS'],
         icon: Server,
         github: '',
     },

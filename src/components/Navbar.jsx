@@ -34,7 +34,7 @@ const Navbar = () => {
                             key={link.path}
                             to={link.path}
                             className={({ isActive }) =>
-                                `text-sm font-medium transition-colors ${isActive
+                                `text-lg font-medium transition-colors ${isActive
                                     ? 'text-orange-500'
                                     : 'text-gray-300 hover:text-orange-500'
                                 }`
@@ -48,7 +48,7 @@ const Navbar = () => {
                 {/* Contact Button */}
                 <Link
                     to="/contact"
-                    className="hidden md:inline-block bg-orange-500 hover:bg-orange-600 text-white px-5 py-2 rounded-lg font-semibold transition-colors"
+                    className="hidden md:inline-block bg-orange-500 hover:bg-orange-600 text-white px-5 py-2 rounded-lg text-base font-semibold transition-colors"
                 >
                     Hire Me
                 </Link>
@@ -65,14 +65,14 @@ const Navbar = () => {
 
             {/* Mobile Navigation */}
             {isOpen && (
-                <div className="md:hidden bg-gray-950 border-t border-gray-800 px-6 py-4 space-y-4">
+                <div className="md:hidden bg-gray-950 border-t border-gray-800 px-6 py-4 space-y-5">
                     {navLinks.map((link) => (
                         <NavLink
                             key={link.path}
                             to={link.path}
                             onClick={() => setIsOpen(false)}
                             className={({ isActive }) =>
-                                `block text-sm font-medium ${isActive
+                                `block text-lg font-medium ${isActive
                                     ? 'text-orange-500'
                                     : 'text-gray-300 hover:text-orange-500'
                                 }`
