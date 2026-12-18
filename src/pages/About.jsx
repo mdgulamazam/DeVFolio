@@ -18,7 +18,9 @@ const About = () => {
     const [profile, setProfile] = useState(null)
     const [isLoading, setIsLoading] = useState(true)
     const [error, setError] = useState('')
+    const [avatarError, setAvatarError] = useState(false)
 
+    // Fetch Profile Information
     useEffect(() => {
         const fetchProfile = async () => {
             try {
@@ -35,6 +37,14 @@ const About = () => {
         fetchProfile()
     }, [])
 
+    // Build Correct Avatar URL
+    const avatarUrl = profile?.avatar
+        ? profile.avatar.startsWith('http')
+            ? profile.avatar
+            : `http://127.0.0.1:8000${profile.avatar}`
+        : null
+
+    // Technical Expertise
     const expertise = [
         {
             title: 'Frontend Development',
@@ -72,6 +82,7 @@ const About = () => {
         },
     ]
 
+    // Loading State
     if (isLoading) {
         return (
             <div className="min-h-screen bg-gray-900 flex items-center justify-center">
@@ -82,6 +93,7 @@ const About = () => {
         )
     }
 
+    // Error State
     if (error || !profile) {
         return (
             <div className="min-h-screen bg-gray-900 flex items-center justify-center px-6">
@@ -94,10 +106,12 @@ const About = () => {
 
     return (
         <section className="min-h-screen bg-gray-900 px-5 sm:px-8 py-20">
+
             <div className="max-w-7xl mx-auto">
 
                 {/* Page Heading */}
                 <div className="text-center mb-14">
+
                     <p className="text-orange-500 font-bold tracking-[0.25em] text-sm mb-3">
                         GET TO KNOW ME
                     </p>
@@ -110,6 +124,7 @@ const About = () => {
                         Discover my background, technical expertise and passion
                         for building modern web applications.
                     </p>
+
                 </div>
 
                 {/* Profile Section */}
@@ -119,24 +134,46 @@ const About = () => {
 
                         {/* Profile Information */}
                         <div>
+
                             <div className="flex flex-col sm:flex-row gap-6 items-start sm:items-center mb-7">
 
-                                <div className="w-24 h-24 shrink-0 rounded-2xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center overflow-hidden">
-                                    {profile.avatar ? (
-                                        <img
-                                            src={profile.avatar}
-                                            alt={profile.full_name}
-                                            className="w-full h-full object-cover"
-                                        />
-                                    ) : (
-                                        <Code2
-                                            size={45}
-                                            className="text-orange-500"
-                                        />
+                                {/* Profile Avatar */}
+                                <div className="relative w-32 h-32 shrink-0 rounded-2xl p-1 bg-gradient-to-br from-orange-400 via-amber-500 to-pink-500 shadow-xl shadow-orange-500/20">
+
+                                    <div className="w-full h-full rounded-xl bg-gray-900 overflow-hidden flex items-center justify-center">
+
+                                        {avatarUrl && !avatarError ? (
+
+                                            <img
+                                                src={avatarUrl}
+                                                alt={profile.full_name}
+                                                onError={() => {
+                                                    setAvatarError(true)
+                                                }}
+                                                className="w-full h-full object-cover"
+                                            />
+
+                                        ) : (
+
+                                            <Code2
+                                                size={45}
+                                                className="text-orange-500"
+                                            />
+
+                                        )}
+
+                                    </div>
+
+                                    {/* Online Indicator */}
+                                    {profile.is_available && (
+                                        <span className="absolute bottom-2 right-2 w-4 h-4 rounded-full bg-green-400 border-2 border-gray-950" />
                                     )}
+
                                 </div>
 
+                                {/* Name and Headline */}
                                 <div>
+
                                     <p className="text-orange-500 text-sm font-semibold mb-2">
                                         HELLO, I'M
                                     </p>
@@ -148,11 +185,13 @@ const About = () => {
                                     <p className="text-orange-400 font-semibold mt-2">
                                         {profile.headline}
                                     </p>
+
                                 </div>
 
                             </div>
 
-                            <p className="text-gray-400 leading-8 text-base">
+                            {/* Biography */}
+                            <p className="text-gray-400 leading-8 text-base whitespace-pre-line">
                                 {profile.bio}
                             </p>
 
@@ -196,6 +235,7 @@ const About = () => {
                                 )}
 
                             </div>
+
                         </div>
 
                         {/* Contact Information */}
@@ -207,7 +247,9 @@ const About = () => {
 
                             <div className="space-y-5">
 
+                                {/* Email */}
                                 <div className="flex items-center gap-4">
+
                                     <div className="p-3 rounded-xl bg-orange-500/10">
                                         <Mail
                                             size={20}
@@ -216,6 +258,7 @@ const About = () => {
                                     </div>
 
                                     <div className="min-w-0">
+
                                         <p className="text-gray-500 text-xs mb-1">
                                             Email Address
                                         </p>
@@ -223,11 +266,15 @@ const About = () => {
                                         <p className="text-gray-200 text-sm break-all">
                                             {profile.email}
                                         </p>
+
                                     </div>
+
                                 </div>
 
+                                {/* Phone */}
                                 {profile.phone && (
                                     <div className="flex items-center gap-4">
+
                                         <div className="p-3 rounded-xl bg-orange-500/10">
                                             <Phone
                                                 size={20}
@@ -236,6 +283,7 @@ const About = () => {
                                         </div>
 
                                         <div>
+
                                             <p className="text-gray-500 text-xs mb-1">
                                                 Phone Number
                                             </p>
@@ -243,12 +291,16 @@ const About = () => {
                                             <p className="text-gray-200 text-sm">
                                                 {profile.phone}
                                             </p>
+
                                         </div>
+
                                     </div>
                                 )}
 
+                                {/* Location */}
                                 {profile.location && (
                                     <div className="flex items-center gap-4">
+
                                         <div className="p-3 rounded-xl bg-orange-500/10">
                                             <MapPin
                                                 size={20}
@@ -257,6 +309,7 @@ const About = () => {
                                         </div>
 
                                         <div>
+
                                             <p className="text-gray-500 text-xs mb-1">
                                                 Location
                                             </p>
@@ -264,11 +317,15 @@ const About = () => {
                                             <p className="text-gray-200 text-sm">
                                                 {profile.location}
                                             </p>
+
                                         </div>
+
                                     </div>
                                 )}
 
+                                {/* Availability */}
                                 <div className="flex items-center gap-4">
+
                                     <div className="p-3 rounded-xl bg-orange-500/10">
                                         <BriefcaseBusiness
                                             size={20}
@@ -277,6 +334,7 @@ const About = () => {
                                     </div>
 
                                     <div>
+
                                         <p className="text-gray-500 text-xs mb-1">
                                             Availability
                                         </p>
@@ -291,19 +349,24 @@ const About = () => {
                                                 ? 'Available for Work'
                                                 : 'Currently Unavailable'}
                                         </p>
+
                                     </div>
+
                                 </div>
 
                             </div>
+
                         </div>
 
                     </div>
+
                 </div>
 
                 {/* Technical Expertise */}
                 <div className="mb-10">
 
                     <div className="text-center mb-9">
+
                         <p className="text-orange-500 text-sm font-semibold tracking-widest mb-2">
                             WHAT I DO
                         </p>
@@ -314,11 +377,13 @@ const About = () => {
                                 Expertise
                             </span>
                         </h2>
+
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
                         {expertise.map((item) => {
+
                             const Icon = item.icon
 
                             return (
@@ -326,11 +391,14 @@ const About = () => {
                                     key={item.title}
                                     className="group bg-gray-950 border border-gray-800 rounded-2xl p-7 hover:border-orange-500/60 hover:-translate-y-2 transition duration-300"
                                 >
+
                                     <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-orange-500/10 mb-6 group-hover:bg-orange-500 transition">
+
                                         <Icon
                                             size={27}
                                             className="text-orange-500 group-hover:text-white transition"
                                         />
+
                                     </div>
 
                                     <h3 className="text-xl font-bold text-white mb-3">
@@ -342,34 +410,45 @@ const About = () => {
                                     </p>
 
                                     <div className="flex flex-wrap gap-2">
+
                                         {item.technologies.map((technology) => (
+
                                             <span
                                                 key={technology}
                                                 className="text-xs bg-gray-800 border border-gray-700 text-gray-300 px-3 py-2 rounded-lg"
                                             >
                                                 {technology}
                                             </span>
+
                                         ))}
+
                                     </div>
+
                                 </div>
                             )
                         })}
 
                     </div>
+
                 </div>
 
                 {/* Statistics */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
 
+                    {/* Experience */}
                     <div className="bg-gray-950 border border-gray-800 rounded-2xl p-7 flex items-center gap-5">
+
                         <div className="w-14 h-14 rounded-xl bg-orange-500/10 flex items-center justify-center">
+
                             <BriefcaseBusiness
                                 size={27}
                                 className="text-orange-500"
                             />
+
                         </div>
 
                         <div>
+
                             <h3 className="text-3xl font-bold text-white">
                                 {profile.years_of_experience}+
                             </h3>
@@ -377,18 +456,25 @@ const About = () => {
                             <p className="text-gray-400 text-sm mt-1">
                                 Years of Experience
                             </p>
+
                         </div>
+
                     </div>
 
+                    {/* Availability */}
                     <div className="bg-gray-950 border border-gray-800 rounded-2xl p-7 flex items-center gap-5">
+
                         <div className="w-14 h-14 rounded-xl bg-green-500/10 flex items-center justify-center">
+
                             <CheckCircle
                                 size={27}
                                 className="text-green-400"
                             />
+
                         </div>
 
                         <div>
+
                             <h3 className="text-xl font-bold text-white">
                                 {profile.is_available
                                     ? 'Available'
@@ -398,12 +484,15 @@ const About = () => {
                             <p className="text-gray-400 text-sm mt-1">
                                 Work Availability
                             </p>
+
                         </div>
+
                     </div>
 
                 </div>
 
             </div>
+
         </section>
     )
 }
