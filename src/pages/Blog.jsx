@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { CalendarDays, Clock, ArrowRight, BookOpen, Tag } from 'lucide-react'
 import api from '../services/api'
+import { Link } from 'react-router-dom'
 
 const Blog = () => {
     const [posts, setPosts] = useState([])
@@ -155,10 +156,13 @@ const Blog = () => {
                                             </span>
                                         </div>
 
-                                        <div className="mt-5 text-orange-500 font-semibold text-sm flex items-center gap-2">
+                                        <Link
+                                            to={`/blog/${post.id}`}
+                                            className="mt-5 text-orange-500 font-semibold text-sm flex items-center gap-2 hover:text-orange-400 transition"
+                                        >
                                             Read More
                                             <ArrowRight size={16} />
-                                        </div>
+                                        </Link>
                                     </div>
                                 </article>
                             ))}

@@ -8,6 +8,7 @@ import Skills from './pages/Skills'
 import Projects from './pages/Projects'
 import Blog from './pages/Blog'
 import Contact from './pages/Contact'
+import BlogDetails from './pages/BlogDetails'
 
 function NotFound() {
   return (
@@ -28,7 +29,9 @@ function App() {
           <Route path="skills" element={<Skills />} />
           <Route path="projects" element={<Projects />} />
           <Route path="blog" element={<Blog />} />
+          <Route path="blog/:id" element={<BlogDetails />} />
           <Route path="contact" element={<Contact />} />
+
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
