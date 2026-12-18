@@ -27,6 +27,7 @@ import {
 } from 'lucide-react'
 import BlogManagement from '../components/BlogManagement'
 import CategoryTagManagement from '../components/CategoryTagManagement'
+import CommentManagement from '../components/CommentManagement'
 
 import api from '../services/api'
 
@@ -840,6 +841,10 @@ const AdminDashboard = () => {
 
                 {/* CATEGORY & TAG MANAGEMENT */}
                 <CategoryTagManagement />
+
+
+                {/* COMMENT MANAGEMENT */}
+                <CommentManagement />
 
                 {/* ========================= */}
                 {/* PROJECT MANAGEMENT */}

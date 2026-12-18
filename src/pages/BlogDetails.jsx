@@ -7,6 +7,8 @@ import {
     ArrowLeft,
     BookOpen,
     Tag,
+    Send,
+    MessageSquare,
 } from 'lucide-react'
 
 import api from '../services/api'
@@ -15,8 +17,30 @@ const BlogDetails = () => {
     const { id } = useParams()
 
     const [post, setPost] = useState(null)
+    const [comments, setComments] = useState([])
     const [isLoading, setIsLoading] = useState(true)
     const [error, setError] = useState('')
+
+    const [formData, setFormData] = useState({
+        name: '',
+        email: '',
+        content: '',
+    })
+
+    const [submitting, setSubmitting] = useState(false)
+    const [commentMessage, setCommentMessage] = useState('')
+    const [commentError, setCommentError] = useState('')
+
+    const fetchComments = async () => {
+        try {
+            const response = await api.get(`/blog/posts/${id}/comments/`)
+
+            const data = response.data
+            setComments(Array.isArray(data) ? data : data.results || [])
+        } catch (err) {
+            console.error('Comments Loading Error:', err)
+        }
+    }
 
     useEffect(() => {
         const fetchPost = async () => {
@@ -26,6 +50,8 @@ const BlogDetails = () => {
 
                 const response = await api.get(`/blog/posts/${id}/`)
                 setPost(response.data)
+
+                await fetchComments()
             } catch (err) {
                 console.error('Blog Details Error:', err)
                 setError('Failed to load this article. Please try again.')
@@ -47,6 +73,52 @@ const BlogDetails = () => {
         })
     }
 
+    const handleInputChange = (e) => {
+        const { name, value } = e.target
+
+        setFormData((prev) => ({
+            ...prev,
+            [name]: value,
+        }))
+    }
+
+    const handleCommentSubmit = async (e) => {
+        e.preventDefault()
+
+        setSubmitting(true)
+        setCommentMessage('')
+        setCommentError('')
+
+        try {
+            await api.post(`/blog/posts/${id}/comments/`, formData)
+
+            setFormData({
+                name: '',
+                email: '',
+                content: '',
+            })
+
+            setCommentMessage(
+                'Your comment has been submitted and is waiting for admin approval.'
+            )
+        } catch (err) {
+            console.error('Comment Submit Error:', err)
+
+            const data = err.response?.data
+            const message =
+                data?.detail ||
+                data?.message ||
+                (typeof data === 'object'
+                    ? Object.values(data).flat().join(' ')
+                    : null) ||
+                'Failed to submit comment. Please try again.'
+
+            setCommentError(message)
+        } finally {
+            setSubmitting(false)
+        }
+    }
+
     if (isLoading) {
         return (
             <div className="min-h-screen bg-gray-900 flex items-center justify-center">
@@ -61,9 +133,11 @@ const BlogDetails = () => {
                 <h2 className="text-3xl font-bold text-white mb-4">
                     Article Not Found
                 </h2>
+
                 <p className="text-gray-400 mb-6">
                     {error || 'This article does not exist.'}
                 </p>
+
                 <Link
                     to="/blog"
                     className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-lg transition"
@@ -151,6 +225,109 @@ const BlogDetails = () => {
                             </div>
                         </div>
                     )}
+                </div>
+
+                {/* COMMENT SECTION */}
+                <div className="mt-16">
+
+                    <h2 className="text-2xl font-bold text-white mb-8 flex items-center gap-3">
+                        <MessageSquare className="text-orange-500" />
+                        Comments ({comments.length})
+                    </h2>
+
+                    {/* COMMENT FORM */}
+                    <form
+                        onSubmit={handleCommentSubmit}
+                        className="bg-gray-950 border border-gray-800 rounded-2xl p-6 sm:p-8 mb-10"
+                    >
+                        <h3 className="text-xl font-semibold text-white mb-6">
+                            Leave a Comment
+                        </h3>
+
+                        <div className="grid sm:grid-cols-2 gap-5 mb-5">
+                            <input
+                                type="text"
+                                name="name"
+                                value={formData.name}
+                                onChange={handleInputChange}
+                                placeholder="Your Name"
+                                required
+                                className="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white outline-none focus:border-orange-500"
+                            />
+
+                            <input
+                                type="email"
+                                name="email"
+                                value={formData.email}
+                                onChange={handleInputChange}
+                                placeholder="Your Email"
+                                required
+                                className="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white outline-none focus:border-orange-500"
+                            />
+                        </div>
+
+                        <textarea
+                            name="content"
+                            value={formData.content}
+                            onChange={handleInputChange}
+                            placeholder="Write your comment..."
+                            rows="5"
+                            required
+                            className="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white outline-none focus:border-orange-500 resize-none"
+                        />
+
+                        {commentMessage && (
+                            <p className="text-green-400 mt-4">
+                                {commentMessage}
+                            </p>
+                        )}
+
+                        {commentError && (
+                            <p className="text-red-400 mt-4">
+                                {commentError}
+                            </p>
+                        )}
+
+                        <button
+                            type="submit"
+                            disabled={submitting}
+                            className="mt-5 inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 disabled:opacity-50 text-white font-semibold px-6 py-3 rounded-lg transition"
+                        >
+                            <Send size={17} />
+                            {submitting ? 'Submitting...' : 'Submit Comment'}
+                        </button>
+                    </form>
+
+                    {/* APPROVED COMMENTS */}
+                    <div className="space-y-5">
+                        {comments.length === 0 ? (
+                            <p className="text-gray-400 text-center py-8">
+                                No comments yet. Be the first to comment!
+                            </p>
+                        ) : (
+                            comments.map((comment) => (
+                                <div
+                                    key={comment.id}
+                                    className="bg-gray-950 border border-gray-800 rounded-xl p-6"
+                                >
+                                    <div className="flex flex-wrap justify-between gap-3 mb-3">
+                                        <h4 className="text-white font-semibold">
+                                            {comment.name}
+                                        </h4>
+
+                                        <span className="text-gray-500 text-sm">
+                                            {formatDate(comment.created_at)}
+                                        </span>
+                                    </div>
+
+                                    <p className="text-gray-300 leading-7">
+                                        {comment.content}
+                                    </p>
+                                </div>
+                            ))
+                        )}
+                    </div>
+
                 </div>
 
                 <div className="text-center mt-12">
