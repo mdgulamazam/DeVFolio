@@ -26,6 +26,7 @@ import {
     ImagePlus,
 } from 'lucide-react'
 import BlogManagement from '../components/BlogManagement'
+import CategoryTagManagement from '../components/CategoryTagManagement'
 
 import api from '../services/api'
 
@@ -835,6 +836,10 @@ const AdminDashboard = () => {
 
                 {/* BLOG MANAGEMENT */}
                 <BlogManagement />
+
+
+                {/* CATEGORY & TAG MANAGEMENT */}
+                <CategoryTagManagement />
 
                 {/* ========================= */}
                 {/* PROJECT MANAGEMENT */}
