@@ -25,6 +25,7 @@ import {
     ExternalLink,
     ImagePlus,
 } from 'lucide-react'
+import BlogManagement from '../components/BlogManagement'
 
 import api from '../services/api'
 
@@ -831,6 +832,9 @@ const AdminDashboard = () => {
 
                     </div>
                 </div>
+
+                {/* BLOG MANAGEMENT */}
+                <BlogManagement />
 
                 {/* ========================= */}
                 {/* PROJECT MANAGEMENT */}
