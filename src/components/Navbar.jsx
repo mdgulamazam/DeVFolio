@@ -1,6 +1,6 @@
 
 import { Link, NavLink } from 'react-router-dom'
-import { Terminal, Menu, X } from 'lucide-react'
+import { Terminal, Menu, X, LockKeyhole } from 'lucide-react'
 import { useState } from 'react'
 
 const Navbar = () => {
@@ -45,13 +45,23 @@ const Navbar = () => {
                     ))}
                 </div>
 
-                {/* Contact Button */}
-                <Link
-                    to="/contact"
-                    className="hidden md:inline-block bg-orange-500 hover:bg-orange-600 text-white px-5 py-2 rounded-lg text-base font-semibold transition-colors"
-                >
-                    Hire Me
-                </Link>
+                {/* Desktop Buttons */}
+                <div className="hidden md:flex items-center gap-3">
+                    <Link
+                        to="/admin/login"
+                        className="flex items-center gap-2 border border-gray-700 hover:border-orange-500 text-gray-300 hover:text-orange-500 px-4 py-2 rounded-lg text-sm font-semibold transition-colors"
+                    >
+                        <LockKeyhole size={16} />
+                        Admin Login
+                    </Link>
+
+                    <Link
+                        to="/contact"
+                        className="bg-orange-500 hover:bg-orange-600 text-white px-5 py-2 rounded-lg text-base font-semibold transition-colors"
+                    >
+                        Hire Me
+                    </Link>
+                </div>
 
                 {/* Mobile Menu Button */}
                 <button
@@ -81,6 +91,23 @@ const Navbar = () => {
                             {link.name}
                         </NavLink>
                     ))}
+
+                    <Link
+                        to="/admin/login"
+                        onClick={() => setIsOpen(false)}
+                        className="flex items-center gap-2 text-gray-300 hover:text-orange-500 text-lg font-medium transition-colors"
+                    >
+                        <LockKeyhole size={18} />
+                        Admin Login
+                    </Link>
+
+                    <Link
+                        to="/contact"
+                        onClick={() => setIsOpen(false)}
+                        className="block bg-orange-500 hover:bg-orange-600 text-white text-center px-5 py-3 rounded-lg font-semibold transition-colors"
+                    >
+                        Hire Me
+                    </Link>
                 </div>
             )}
         </nav>
