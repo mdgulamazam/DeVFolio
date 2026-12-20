@@ -28,6 +28,7 @@ import {
 import BlogManagement from '../components/BlogManagement'
 import CategoryTagManagement from '../components/CategoryTagManagement'
 import CommentManagement from '../components/CommentManagement'
+import ContactMessageManagement from '../components/ContactMessageManagement'
 
 import api from '../services/api'
 
@@ -845,6 +846,10 @@ const AdminDashboard = () => {
 
                 {/* COMMENT MANAGEMENT */}
                 <CommentManagement />
+
+
+                {/* CONTACT MESSAGE MANAGEMENT */}
+                <ContactMessageManagement />
 
                 {/* ========================= */}
                 {/* PROJECT MANAGEMENT */}
