@@ -27,3 +27,16 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# Backend files
+venv/
+env/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+db.sqlite3
+media/
+staticfiles/
+
