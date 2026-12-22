@@ -18,8 +18,19 @@ const projects = [
             'A full-stack application for creating, managing and organizing reusable code snippets.',
         technologies: ['React', 'JavaScript', 'CSS', 'Python', 'Django', 'DRF', 'PostgreSQL'],
         icon: Layers,
-        github: '',
+        github: 'https://github.com/mdgulamazam/SnippetVault.git',
     },
+    {
+        title: 'Devfolio',
+        category: 'Frontend & Backend',
+        type: 'Full Stack',
+        description:
+            'A responsive developer portfolio website featuring professional profiles, project showcases, an interactive blog, a contact form, and a secure admin dashboard for easy content management.',
+        technologies: ['React', 'JavaScript', 'CSS', 'Python', 'Django', 'DRF', 'PostgreSQL'],
+        icon: Layers,
+        github: 'https://github.com/mdgulamazam/DeVFolio.git',
+    },
+
     {
         title: 'Tripmate',
         category: 'Frontend & Backend',
@@ -28,7 +39,7 @@ const projects = [
             'A travel-related web application designed to help users explore and manage travel information.',
         technologies: ['React', 'JavaScript', 'Tailwind CSS', 'Python', 'Django', 'DRF', 'PostgreSQL'],
         icon: Layers,
-        github: '',
+        github: 'https://github.com/mdgulamazam/Tripmate.git',
     },
     {
         title: 'Session Management',
@@ -38,7 +49,7 @@ const projects = [
             'A web application implementing user authentication and session management functionality.',
         technologies: ['React', 'JavaScript', 'Tailwind CSS', 'Python', 'Django', 'DRF', 'PostgreSQL'],
         icon: Layers,
-        github: '',
+        github: 'https://github.com/mdgulamazam/Session-Management.git',
     },
     {
         title: 'EBOOK',
@@ -48,7 +59,7 @@ const projects = [
             'A frontend project focused on presenting an attractive and user-friendly eBook interface.',
         technologies: ['HTML', 'CSS', 'JavaScript'],
         icon: Monitor,
-        github: '',
+        github: 'https://github.com/mdgulamazam/EBOOK.git',
     },
     {
         title: 'Business Inventory',
@@ -58,7 +69,7 @@ const projects = [
             'A backend application for managing business inventory data and operations.',
         technologies: ['Python', 'Django', 'Django REST Framework', 'PostgreSQL', 'HTML', 'CSS'],
         icon: Server,
-        github: '',
+        github: 'https://github.com/mdgulamazam/BUSINESS-INVENTORY.git',
     },
 ]
 
@@ -66,7 +77,7 @@ const technologyGroups = [
     {
         title: 'Frontend Technologies',
         icon: Monitor,
-        technologies: ['HTML', 'CSS', 'JavaScript', 'React', 'Tailwind CSS'],
+        technologies: ['JavaScript', 'React', 'Tailwind CSS', 'HTML', 'CSS',],
     },
     {
         title: 'Backend Technologies',
