@@ -18,7 +18,7 @@ const projects = [
             'A full-stack application for creating, managing and organizing reusable code snippets.',
         technologies: ['React', 'JavaScript', 'CSS', 'Python', 'Django', 'DRF', 'PostgreSQL'],
         icon: Layers,
-        github: 'https://github.com/mdgulamazam/SnippetVault.git',
+        github: 'https://github.com/mdgulamazam/SNIPPETVAULT.git',
     },
     {
         title: 'Devfolio',
