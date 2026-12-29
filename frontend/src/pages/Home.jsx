@@ -435,14 +435,14 @@ const Home = () => {
     const avatarUrl = profile?.avatar
         ? profile.avatar.startsWith('http')
             ? profile.avatar
-            : `http://127.0.0.1:8000${profile.avatar}`
+            : `${import.meta.env.VITE_API_URL}${profile.avatar}`
         : null
 
     // Resume URL
     const resumeUrl = profile?.resume
         ? profile.resume.startsWith('http')
             ? profile.resume
-            : `http://127.0.0.1:8000${profile.resume}`
+            : `${import.meta.env.VITE_API_URL}${profile.resume}`
         : null
 
     const skills = [

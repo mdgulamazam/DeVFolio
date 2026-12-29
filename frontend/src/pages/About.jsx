@@ -41,7 +41,7 @@ const About = () => {
     const avatarUrl = profile?.avatar
         ? profile.avatar.startsWith('http')
             ? profile.avatar
-            : `http://127.0.0.1:8000${profile.avatar}`
+           : `${import.meta.env.VITE_API_URL}${profile.avatar}`
         : null
 
     // Technical Expertise
