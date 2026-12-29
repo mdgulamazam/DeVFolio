@@ -341,8 +341,8 @@ const About = () => {
 
                                         <p
                                             className={`text-sm font-semibold ${profile.is_available
-                                                    ? 'text-green-400'
-                                                    : 'text-red-400'
+                                                ? 'text-green-400'
+                                                : 'text-red-400'
                                                 }`}
                                         >
                                             {profile.is_available

@@ -28,7 +28,9 @@ urlpatterns = [
     path('api/blog/', include('blog.urls')),
     path('api/contact/', include('contact.urls')),
     path('api/dashboard/', include('dashboard.urls')),
+    
 ]
 
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+ 

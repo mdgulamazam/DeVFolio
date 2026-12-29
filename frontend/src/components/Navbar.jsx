@@ -23,7 +23,7 @@ const Navbar = () => {
                 <Link to="/" className="flex items-center gap-2">
                     <Terminal className="text-orange-500" size={28} />
                     <span className="text-xl font-bold text-white">
-                        Dev<span className="text-orange-500">Folio</span>
+                        My<span className="text-orange-500">Portfolio</span>
                     </span>
                 </Link>
 
